@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-interface CTASectionProps {
-  user: { name: string } | null;
-}
-
-const CTASection = ({ user }: CTASectionProps) => {
+const CTASection = () => {
   return (
     <section className="px-5 pb-20 sm:px-8">
       <div className="mx-auto max-w-7xl rounded-2xl bg-blue-600 px-6 py-14 text-center sm:px-12">
@@ -19,10 +15,10 @@ const CTASection = ({ user }: CTASectionProps) => {
         </p>
 
         <Link
-          href={user ? "/documents" : "/register"}
+          href={"/chat"}
           className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
         >
-          {user ? "Open Documents" : "Get Started"}
+          Open Document Chat
           <ArrowRight size={17} />
         </Link>
       </div>

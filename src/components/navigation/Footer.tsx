@@ -22,13 +22,6 @@ const Footer = () => {
           >
             Home
           </Link>
-
-          <Link
-            href="/settings"
-            className="text-[11px] text-slate-500 transition hover:text-blue-600"
-          >
-            Settings
-          </Link>
         </div>
       </div>
     </footer>

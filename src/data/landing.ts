@@ -8,14 +8,6 @@ import {
   Files,
 } from "lucide-react";
 
-export const demoUser = {
-  id: "demo-user-001",
-  name: "Demo User",
-  email: "demo@dociq.ai",
-};
-
-export const currentUser = demoUser;
-
 export const features = [
   {
     icon: Upload,

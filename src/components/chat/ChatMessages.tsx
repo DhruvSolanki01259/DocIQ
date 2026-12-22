@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 import type { ChatMessage } from "@/data/chat";
 import MessageBubble from "./MessageBubble";
 
@@ -7,34 +11,40 @@ interface ChatMessagesProps {
 }
 
 const ChatMessages = ({ messages, isLoading }: ChatMessagesProps) => {
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [messages, isLoading]);
+
   return (
-    <div className="space-y-8 py-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-7 py-7 sm:gap-9 sm:py-9">
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
 
       {isLoading && (
-        <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
             <span className="text-sm">✦</span>
           </div>
 
-          <div className="pt-2">
-            <p className="text-xs font-semibold text-slate-800">
-              DocIQ Assistant
-            </p>
-
-            <div className="mt-3 flex items-center gap-1.5">
+          <div className="flex items-center gap-2 rounded-xl bg-white px-4 py-3">
+            <div className="flex gap-1">
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500 [animation-delay:-0.3s]" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500 [animation-delay:-0.15s]" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500" />
-              <span className="ml-2 text-[10px] text-slate-400">
-                Analyzing document...
-              </span>
             </div>
+
+            <span className="text-[11px] text-slate-400">Thinking...</span>
           </div>
         </div>
       )}
+
+      <div ref={bottomRef} />
     </div>
   );
 };

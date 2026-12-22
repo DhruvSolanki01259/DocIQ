@@ -2,9 +2,9 @@ import ChatWorkspace from "@/components/chat/ChatWorkspace";
 
 const Chat = () => {
   return (
-    <div className="flex h-full min-h-162.5 flex-col bg-[#f8faff]">
+    <main className="flex h-full min-h-0 flex-1 overflow-hidden bg-[#f8faff]">
       <ChatWorkspace />
-    </div>
+    </main>
   );
 };
 

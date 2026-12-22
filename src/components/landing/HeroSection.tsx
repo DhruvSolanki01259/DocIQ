@@ -2,14 +2,7 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 import ProductPreview from "./ProductPreview";
 
-interface HeroSectionProps {
-  user: { name: string } | null;
-}
-
-const HeroSection = ({ user }: HeroSectionProps) => {
-  const href = user ? "/documents" : "/register";
-  const label = user ? "Open Documents" : "Get Started";
-
+const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-[#f8faff] pt-20">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-100/60 blur-3xl" />
@@ -37,10 +30,10 @@ const HeroSection = ({ user }: HeroSectionProps) => {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={href}
+              href={"/chat"}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
-              {label}
+              Open Document Chat
               <ArrowRight size={17} />
             </Link>
 
