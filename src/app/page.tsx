@@ -6,7 +6,7 @@ import AboutSection from "@/components/landing/AboutSection";
 import HeroSection from "@/components/landing/HeroSection";
 import CTASection from "@/components/landing/CTASection";
 
-export default function HomePage() {
+const Home = () => {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
       <LandingHeader />
@@ -18,4 +18,6 @@ export default function HomePage() {
       <LandingFooter />
     </main>
   );
-}
+};
+
+export default Home;

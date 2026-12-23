@@ -2,6 +2,7 @@ import { Bot, UserRound, Sparkles, AlertCircle } from "lucide-react";
 
 import type { ChatMessage } from "@/data/chat";
 import SourceCitation from "./SourceCitation";
+import MarkdownRenderer from "./MarkdownRenderer";
 
 interface MessageBubbleProps {
   message: ChatMessage;
@@ -42,7 +43,11 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
 
           <Sparkles size={12} className="text-blue-500" />
 
-          <span className="text-[10px] text-slate-400">Assistant</span>
+          <span className="text-[10px] text-slate-400">
+            {message.responseMode === "general"
+              ? "General answer"
+              : "Document answer"}
+          </span>
         </div>
 
         {message.insufficientEvidence ? (
@@ -54,16 +59,12 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
               </span>
             </div>
 
-            <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-slate-600">
-              {message.content}
-            </p>
+            <div className="mt-2">
+              <MarkdownRenderer content={message.content} />
+            </div>
           </div>
         ) : (
-          <div className="text-[13px] leading-7 text-slate-700 sm:text-sm sm:leading-7">
-            <p className="whitespace-pre-wrap wrap-break-words">
-              {message.content}
-            </p>
-          </div>
+          <MarkdownRenderer content={message.content} />
         )}
 
         {message.sources && message.sources.length > 0 && (

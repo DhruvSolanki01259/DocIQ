@@ -3,10 +3,12 @@
 import {
   Sparkles,
   ArrowUpRight,
-  CalendarDays,
-  ListChecks,
-  ShieldCheck,
   FileText,
+  Search,
+  Lightbulb,
+  CalendarDays,
+  Scale,
+  ScanSearch,
 } from "lucide-react";
 
 import { suggestedQuestions } from "@/data/chat";
@@ -16,45 +18,47 @@ interface WelcomeScreenProps {
 }
 
 const iconMap = {
-  calendar: CalendarDays,
-  list: ListChecks,
-  shield: ShieldCheck,
   file: FileText,
+  search: Search,
+  lightbulb: Lightbulb,
+  calendar: CalendarDays,
+  scale: Scale,
+  scan: ScanSearch,
 };
 
 const WelcomeScreen = ({ onQuestionClick }: WelcomeScreenProps) => {
   return (
     <div className="flex flex-1 flex-col justify-center py-10 sm:py-14">
       <div className="mx-auto w-full max-w-2xl">
-        {/* Intro */}
-        <div className="mb-8 text-center sm:mb-10">
+        {/* Welcome Introduction */}
+        <div className="mb-9 text-center sm:mb-11">
           <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/15">
             <Sparkles size={23} />
           </div>
 
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-600">
-            Welcome to DocIQ
+            Your AI workspace
           </p>
 
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            Make sense of your documents.
+            What would you like to understand?
           </h1>
 
           <p className="mx-auto mt-3 max-w-md text-xs leading-6 text-slate-500 sm:text-sm">
-            Ask questions, explore important details, and get clear answers
-            backed by information from your document.
+            Ask questions, explore ideas, or get help understanding complex
+            information. Upload a PDF to get answers grounded in your document.
           </p>
         </div>
 
-        {/* Suggestions */}
+        {/* Suggested Questions */}
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-              Try asking
+          <div className="mb-4 flex items-center justify-between">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Explore with DocIQ
             </p>
 
             <span className="text-[10px] text-slate-400">
-              Suggested prompts
+              Suggested questions
             </span>
           </div>
 
@@ -93,9 +97,14 @@ const WelcomeScreen = ({ onQuestionClick }: WelcomeScreenProps) => {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[10px] text-slate-400">
-          Start with a suggested prompt or type your own question below.
-        </p>
+        {/* Footer Hint */}
+        <div className="mt-7 flex items-center justify-center gap-2 text-center">
+          <FileText size={12} className="text-slate-400" />
+
+          <p className="text-[10px] text-slate-400">
+            Upload a PDF for document-specific answers and page references.
+          </p>
+        </div>
       </div>
     </div>
   );

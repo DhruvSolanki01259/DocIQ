@@ -41,6 +41,10 @@ const SourceCitation = ({ sources }: SourceCitationProps) => {
                 >
                   {source.documentName}
                 </span>
+                
+                <span className="shrink-0 rounded-md bg-blue-50 px-2 py-1 text-[9px] font-medium text-blue-700">
+                  {source.sourceId}
+                </span>
               </div>
 
               <span className="shrink-0 rounded-md bg-blue-50 px-2 py-1 text-[9px] font-medium text-blue-700">
@@ -48,19 +52,11 @@ const SourceCitation = ({ sources }: SourceCitationProps) => {
               </span>
             </div>
 
-            <p className="mt-3 line-clamp-3 text-[11px] leading-5 text-slate-500">
-              `{source.excerpt}`
-            </p>
-
-            <button
-              type="button"
-              disabled
-              title="Source navigation will be available after PDF viewer integration"
-              className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-medium text-blue-600 opacity-60"
-            >
-              View reference
-              <ExternalLink size={11} />
-            </button>
+            {source.excerpt && (
+              <p className="mt-3 line-clamp-3 text-[11px] leading-5 text-slate-500">
+                {source.excerpt}
+              </p>
+            )}
           </article>
         ))}
       </div>

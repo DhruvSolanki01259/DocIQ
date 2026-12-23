@@ -1,4 +1,4 @@
-import AppShell from "@/components/navigation/AppShell";
+import AppShell from "@/components/providers/AppShell";
 
 export default function ApplicationLayout({
   children,

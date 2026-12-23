@@ -7,6 +7,8 @@ interface UploadDropzoneProps {
   onFileSelect: (file: File) => void;
 }
 
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
 const UploadDropzone = ({ onFileSelect }: UploadDropzoneProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -24,6 +26,11 @@ const UploadDropzone = ({ onFileSelect }: UploadDropzoneProps) => {
 
     if (file.size === 0) {
       setError("The selected file is empty.");
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      setError("PDF file size must not exceed 20 MB.");
       return;
     }
 

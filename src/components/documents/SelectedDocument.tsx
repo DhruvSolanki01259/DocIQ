@@ -11,6 +11,8 @@ import {
 interface SelectedDocumentProps {
   file: File;
   isSubmitted: boolean;
+  isUploading: boolean;
+  isClearing: boolean;
   onSubmit: () => void;
   onClear: () => void;
 }
@@ -26,6 +28,8 @@ const formatFileSize = (bytes: number) => {
 const SelectedDocument = ({
   file,
   isSubmitted,
+  isUploading,
+  isClearing,
   onSubmit,
   onClear,
 }: SelectedDocumentProps) => {
@@ -105,16 +109,18 @@ const SelectedDocument = ({
           <button
             type="button"
             onClick={onSubmit}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-3 text-[11px] font-semibold text-white transition hover:bg-blue-700"
+            disabled={isUploading || isClearing}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-3 text-[11px] font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Submit Document
-            <ArrowUpRight size={14} />
+            {isUploading ? "Processing Document..." : "Submit Document"}
+            {!isUploading && <ArrowUpRight size={14} />}
           </button>
 
           <button
             type="button"
             onClick={onClear}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50"
+            disabled={isUploading || isClearing}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Trash2 size={13} />
             Remove File
@@ -124,10 +130,11 @@ const SelectedDocument = ({
         <button
           type="button"
           onClick={onClear}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-3 text-[11px] font-semibold text-red-600 transition hover:bg-red-50"
+          disabled={isClearing}
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-3 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Trash2 size={14} />
-          Clear Document
+          {isClearing ? "Clearing Document..." : "Clear Document"}
         </button>
       )}
     </div>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "./Sidebar";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import Sidebar from "../navigation/Sidebar";
+import Navbar from "../navigation/Navbar";
+import Footer from "../navigation/Footer";
 
 interface AppShellProps {
   children: React.ReactNode;
